@@ -25,9 +25,10 @@ class TestCarimbos(unittest.TestCase):
 
     def test_carimbo_vence_depois_da_validade(self):
         self.assertEqual(self.p.carteira(self.c.cliente("Bruno Teste"))["carimbos"], 6)
-        # O carimbo mais antigo é de uma conta de 40 dias atrás.
-        # Andando 139 dias ele ainda vale; no 140º completa 180 dias e vence.
-        self.c.relogio.avancar(days=139)
+        # O carimbo mais antigo é de uma conta de 40 dias atrás. Ele vale até
+        # completar a validade (150 dias): um dia antes ainda conta, no dia vence.
+        falta = self.p.regras.validade_carimbo_dias - 40
+        self.c.relogio.avancar(days=falta - 1)
         self.assertEqual(self.p.carteira(self.c.cliente("Bruno Teste"))["carimbos"], 6)
         self.c.relogio.avancar(days=1)
         self.assertEqual(self.p.carteira(self.c.cliente("Bruno Teste"))["carimbos"], 5)
@@ -43,14 +44,16 @@ class TestCarimbos(unittest.TestCase):
         self.assertTrue(all(d < sobra[0].data_conta for d in usadas))
 
     def test_saldo_e_reconferido_na_hora_do_resgate(self):
-        # Às 23:55 o cliente tem exatamente 5 carimbos e gera o código.
-        # À meia-noite mais um vence. O código ainda está no prazo, mas o
-        # resgate tem que olhar o saldo de AGORA, não o da geração.
-        self.c.relogio.avancar(days=146, hours=11, minutes=55)
+        # Às 23:57 o cliente tem exatamente 5 carimbos e gera o código.
+        # À meia-noite mais um vence (o de 33 dias atrás). O código ainda está
+        # no prazo, mas o resgate tem que olhar o saldo de AGORA, não o da geração.
+        vespera = self.p.regras.validade_carimbo_dias - 33 - 1
+        self.c.relogio.avancar(days=vespera, hours=11, minutes=57)
         t = self.c.cliente("Bruno Teste")
         self.assertEqual(self.p.carteira(t)["carimbos"], 5)
         cod = self.p.gerar_codigo(t, "B1")
-        self.c.relogio.avancar(minutes=6)
+        self.c.relogio.avancar(minutes=4)
+        self.assertLess(4, self.p.regras.codigo_validade_min)  # o código ainda vale
         with self.assertRaises(Barrado) as e:
             self.p.resgatar(self.c.equipe("atendente.centro"), cod.codigo, 80.0, True)
         self.assertEqual(e.exception.motivo, "saldo_insuficiente")

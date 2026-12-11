@@ -19,15 +19,15 @@ class Barrado(Exception):
 
 @dataclass(frozen=True)
 class Regras:
-    consumo_minimo: float = 60.0          # R$ pagos para a visita contar e para resgatar
-    validade_carimbo_dias: int = 180      # carimbo vence se o cliente some
-    janela_comprovante_dias: int = 3      # conta mais velha que isso não vale
+    consumo_minimo: float = 50.0          # R$ pagos para a visita contar e para resgatar
+    validade_carimbo_dias: int = 150      # carimbo vence se o cliente some
+    janela_comprovante_dias: int = 2      # conta mais velha que isso não vale
     carimbos_por_dia: int = 1             # por cliente, na rede inteira
-    codigo_validade_min: int = 10         # código de resgate expira rápido
+    codigo_validade_min: int = 5          # código de resgate expira rápido
     sessao_equipe_horas: int = 12
     sessao_cliente_dias: int = 30
-    tentativas_max: int = 8               # erros antes de bloquear
-    janela_tentativas_min: int = 15
+    tentativas_max: int = 6               # erros antes de bloquear
+    janela_tentativas_min: int = 20
     iteracoes_hash: int = 240_000
 
 

@@ -46,7 +46,7 @@ trata segurança como parte da regra de negócio, não como acabamento.
 - Anti-fraude de carimbo: conta repetida (mesmo com outra formatação), conta
   abaixo do consumo mínimo, conta antiga ou com data futura, mais de uma visita
   por dia na rede.
-- Resgate por código curto, de uso único, que expira em 10 minutos e é
+- Resgate por código curto, de uso único, que expira em 5 minutos e é
   reconferido no momento do resgate.
 - Quatro perfis (cliente, atendente, gerente, gestão da rede) com permissões
   explícitas e recorte por unidade.

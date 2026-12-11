@@ -71,13 +71,13 @@ def _duas_no_dia(c):
     c.p.registrar_visita(t, "L2", "2300", 70.0, c.hoje)
 
 def _abaixo_do_minimo(c):
-    c.p.registrar_visita(c.cliente("Ana Exemplo"), "L1", "1301", 59.99, c.hoje)
+    c.p.registrar_visita(c.cliente("Ana Exemplo"), "L1", "1301", REGRAS_RAPIDAS.consumo_minimo - 0.01, c.hoje)
 
 def _data_futura(c):
     c.p.registrar_visita(c.cliente("Ana Exemplo"), "L1", "1302", 80.0, c.hoje + timedelta(days=1))
 
 def _nota_velha(c):
-    c.p.registrar_visita(c.cliente("Ana Exemplo"), "L1", "0800", 80.0, c.hoje - timedelta(days=4))
+    c.p.registrar_visita(c.cliente("Ana Exemplo"), "L1", "0800", 80.0, c.hoje - timedelta(days=REGRAS_RAPIDAS.janela_comprovante_dias + 1))
 
 def _outra_loja_confirma(c):
     vid = c.p.fila_de_visitas(c.equipe("gestao.rede"))[0].id  # pendente na Loja Centro
@@ -103,7 +103,7 @@ def _codigo_duas_vezes(c):
 
 def _codigo_expirado(c):
     cod = c.p.gerar_codigo(c.cliente("Bruno Teste"), "B1")
-    c.relogio.avancar(minutes=11)
+    c.relogio.avancar(minutes=REGRAS_RAPIDAS.codigo_validade_min + 1)
     c.p.resgatar(c.equipe("atendente.centro"), cod.codigo, 80.0, True)
 
 def _codigo_antigo(c):
@@ -228,7 +228,7 @@ def _troca_senha_segue_logado(c):
 def _novo_codigo_apos_esperar(c):
     t = c.cliente("Bruno Teste")
     c.p.gerar_codigo(t, "B1")
-    c.relogio.avancar(minutes=11)
+    c.relogio.avancar(minutes=REGRAS_RAPIDAS.codigo_validade_min + 1)
     novo = c.p.gerar_codigo(t, "B1")
     c.p.resgatar(c.equipe("atendente.centro"), novo.codigo, 80.0, True)
 
@@ -252,7 +252,7 @@ CASOS: list[Caso] = [
     Caso("Confirmar a mesma visita duas vezes", "ataque", "visita_ja_tratada", _confirmar_duas_vezes),
     Caso("Gerar código sem carimbos suficientes", "ataque", "saldo_insuficiente", _codigo_sem_saldo),
     Caso("Usar o mesmo código em duas lojas", "ataque", "codigo_invalido", _codigo_duas_vezes),
-    Caso("Usar código depois de 10 minutos", "ataque", "codigo_expirado", _codigo_expirado),
+    Caso(f"Usar código depois de {REGRAS_RAPIDAS.codigo_validade_min} minutos", "ataque", "codigo_expirado", _codigo_expirado),
     Caso("Usar código antigo depois de gerar outro", "ataque", "codigo_invalido", _codigo_antigo),
     Caso("Resgatar sem conferir a conta", "ataque", "conferencia_pendente", _resgate_sem_conferir),
     Caso("Adivinhar código de resgate", "ataque", "bloqueado_tentativas", _adivinhar_codigo),

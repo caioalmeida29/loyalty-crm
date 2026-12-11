@@ -27,7 +27,7 @@ visita for recusada: uma conta recusada não volta como nova tentativa.
 que uma refeição, senão o programa premia quem fraciona a conta. O mínimo vale
 para carimbar e para resgatar.
 
-**Janela curta para registrar (3 dias).** Conta guardada na gaveta e registrada
+**Janela curta para registrar (2 dias).** Conta guardada na gaveta e registrada
 semanas depois é o caminho mais comum de carimbo que ninguém consegue
 conferir. Data no futuro é barrada por motivo óbvio.
 
@@ -36,7 +36,7 @@ dois carimbos. O limite é por cliente, não por unidade.
 
 ## O carimbo
 
-**Validade de 180 dias, contada da data da conta.** Carimbo eterno vira passivo
+**Validade de 150 dias, contada da data da conta.** Carimbo eterno vira passivo
 que ninguém controla. A carteira avisa o que está perto de vencer.
 
 **O resgate consome sempre os mais antigos.** É a ordem que mais favorece o
@@ -49,14 +49,14 @@ informação de que algo deu errado.
 
 ## O resgate
 
-**Código de 6 dígitos, uso único, 10 minutos.** O código é o que o cliente
+**Código de 6 dígitos, uso único, 5 minutos.** O código é o que o cliente
 mostra no balcão. Curto para ser digitado, curto de vida para que um print
 mandado para outra pessoa não sirva depois. Gerar um código novo revoga o
 anterior do mesmo benefício.
 
 **Tudo é reconferido na hora do resgate.** O código pode ter nascido com
 saldo suficiente e um carimbo ter vencido no meio do caminho (há um teste que
-gera o código às 23:55 e tenta resgatar depois da meia-noite). Quem decide é o
+gera o código às 23:57 e tenta resgatar depois da meia-noite). Quem decide é o
 estado no momento do resgate, nunca o do momento da geração.
 
 **Conferência explícita.** O atendente marca que conferiu a conta e o cliente.

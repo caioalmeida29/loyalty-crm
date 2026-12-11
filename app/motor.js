@@ -5,15 +5,15 @@
   "use strict";
 
   const REGRAS = {
-    consumoMinimo: 60,
-    validadeCarimboDias: 180,
-    janelaComprovanteDias: 3,
+    consumoMinimo: 50,
+    validadeCarimboDias: 150,
+    janelaComprovanteDias: 2,
     carimbosPorDia: 1,
-    codigoValidadeMin: 10,
+    codigoValidadeMin: 5,
     sessaoEquipeHoras: 12,
     sessaoClienteDias: 30,
-    tentativasMax: 8,
-    janelaTentativasMin: 15,
+    tentativasMax: 6,
+    janelaTentativasMin: 20,
     iteracoes: 60000
   };
 

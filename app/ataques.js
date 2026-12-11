@@ -2,7 +2,8 @@
 // Cada caso usa um programa novo (sandbox): nada aqui mexe na demonstração.
 (function () {
   "use strict";
-  const { Programa, Barrado, somarDias } = window.Fidelidade;
+  const { Programa, Barrado, somarDias, REGRAS: R } = window.Fidelidade;
+  const reais = (v) => "R$ " + v.toFixed(2).replace(".", ",");
   const D = window.DADOS;
 
   function novoCtx(hashes) {
@@ -39,11 +40,11 @@
         c.p.registrarVisita(t, "L2", "2300", 70, c.hoje());
       } },
     { tipo: "ataque", esperado: "consumo_minimo", nome: "Conta abaixo do consumo mínimo",
-      explica: "R$ 59,99 não conta: o mínimo é R$ 60.",
-      run: async (c) => c.p.registrarVisita(await c.cliente("Ana Exemplo"), "L1", "1301", 59.99, c.hoje()) },
+      explica: `${reais(R.consumoMinimo - 0.01)} não conta: o mínimo é ${reais(R.consumoMinimo)}.`,
+      run: async (c) => c.p.registrarVisita(await c.cliente("Ana Exemplo"), "L1", "1301", R.consumoMinimo - 0.01, c.hoje()) },
     { tipo: "ataque", esperado: "comprovante_vencido", nome: "Conta antiga guardada na gaveta",
-      explica: "Só valem contas dos últimos 3 dias.",
-      run: async (c) => c.p.registrarVisita(await c.cliente("Ana Exemplo"), "L1", "0800", 80, c.dia(-4)) },
+      explica: `Só valem contas dos últimos ${R.janelaComprovanteDias} dias.`,
+      run: async (c) => c.p.registrarVisita(await c.cliente("Ana Exemplo"), "L1", "0800", 80, c.dia(-(R.janelaComprovanteDias + 1))) },
     { tipo: "ataque", esperado: "fora_da_loja", nome: "Atendente confirma visita de outra loja",
       explica: "A Loja Norte tenta aprovar uma visita da Loja Centro.",
       run: async (c) => {
@@ -66,27 +67,27 @@
         c.p.resgatar(await c.equipe("atendente.centro"), cod.codigo, 80, true);
         c.p.resgatar(await c.equipe("atendente.norte"), cod.codigo, 80, true);
       } },
-    { tipo: "ataque", esperado: "codigo_expirado", nome: "Usar o código depois de 10 minutos",
+    { tipo: "ataque", esperado: "codigo_expirado", nome: `Usar o código depois de ${R.codigoValidadeMin} minutos`,
       explica: "Print do código mandado para um amigo não serve depois.",
       run: async (c) => {
         const cod = c.p.gerarCodigo(await c.cliente("Bruno Teste"), "B1");
         const t = await c.equipe("atendente.centro");
-        c.p.avancar(11);
+        c.p.avancar(R.codigoValidadeMin + 1);
         c.p.resgatar(t, cod.codigo, 80, true);
       } },
     { tipo: "ataque", esperado: "bloqueado_tentativas", nome: "Adivinhar o código de resgate",
-      explica: "8 códigos errados travam o balcão; até o certo fica barrado.",
+      explica: `${R.tentativasMax} códigos errados travam o balcão; até o certo fica barrado.`,
       run: async (c) => {
         const cod = c.p.gerarCodigo(await c.cliente("Bruno Teste"), "B1");
         const t = await c.equipe("atendente.centro");
         const errado = String((parseInt(cod.codigo, 10) + 1) % 1000000).padStart(6, "0");
-        for (let i = 0; i < 8; i++) await engolir(() => c.p.resgatar(t, errado, 80, true));
+        for (let i = 0; i < R.tentativasMax; i++) await engolir(() => c.p.resgatar(t, errado, 80, true));
         c.p.resgatar(t, cod.codigo, 80, true);
       } },
     { tipo: "ataque", esperado: "bloqueado_tentativas", nome: "Força bruta na senha da equipe",
-      explica: "Depois de 8 erros, nem a senha certa entra por 15 minutos.",
+      explica: `Depois de ${R.tentativasMax} erros, nem a senha certa entra por ${R.janelaTentativasMin} minutos.`,
       run: async (c) => {
-        for (let i = 0; i < 8; i++) await engolir(() => c.p.loginEquipe("gerente.centro", "chute-" + i, "maquina-x"));
+        for (let i = 0; i < R.tentativasMax; i++) await engolir(() => c.p.loginEquipe("gerente.centro", "chute-" + i, "maquina-x"));
         await c.p.loginEquipe("gerente.centro", c.senhaEquipe["gerente.centro"], "maquina-y");
       } },
     { tipo: "ataque", esperado: "sem_permissao", nome: "Atendente cancela um resgate",
@@ -160,7 +161,7 @@
         const t = await c.cliente("Bruno Teste");
         c.p.gerarCodigo(t, "B1");
         const balcao = await c.equipe("atendente.centro");
-        c.p.avancar(11);
+        c.p.avancar(R.codigoValidadeMin + 1);
         const novo = c.p.gerarCodigo(t, "B1");
         c.p.resgatar(balcao, novo.codigo, 80, true);
       } },

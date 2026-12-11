@@ -21,7 +21,7 @@ inválidos", exista a conta ou não. Para o tempo de resposta também não
 entregar, o login inexistente confere a senha contra um hash fantasma com o
 mesmo custo.
 
-**Trava contra força bruta.** Oito erros numa janela de 15 minutos bloqueiam
+**Trava contra força bruta.** Seis erros numa janela de 20 minutos bloqueiam
 aquele login e aquela origem, e o bloqueio vale até para a senha certa: senão
 o atacante só precisa continuar tentando. A mesma trava vale para o balcão
 digitando códigos de resgate errados e para quem varre números no cadastro
