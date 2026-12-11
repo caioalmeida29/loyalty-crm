@@ -1,5 +1,7 @@
 # Clube de Fidelidade
 
+[![testes](https://github.com/caioalmeida29/loyalty-crm/actions/workflows/testes.yml/badge.svg)](https://github.com/caioalmeida29/loyalty-crm/actions/workflows/testes.yml)
+
 Programa de fidelidade para uma rede de restaurantes de salão. O cliente
 registra a visita com o número da conta, a equipe da loja confirma, cada visita
 vira um carimbo e os carimbos viram benefício resgatado no balcão por um código
