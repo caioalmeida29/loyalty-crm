@@ -1,0 +1,2 @@
+# Sem dependências externas: apenas a biblioteca padrão do Python 3.10+.
+# Os testes rodam com o módulo 'unittest' embutido (nada para instalar).

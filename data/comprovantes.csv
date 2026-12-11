@@ -1,0 +1,17 @@
+registrado_ha_dias,idade_da_conta,cliente,loja,comprovante,valor,acao_equipe,observacao
+40,0,Bruno Teste,L1,1001,72.50,confirmar,visita normal
+33,0,Bruno Teste,L2,2001,88.00,confirmar,visita normal em outra unidade
+26,1,Bruno Teste,L1,1044,64.00,confirmar,registrada no dia seguinte
+19,0,Bruno Teste,L1,1090,120.00,confirmar,visita normal
+12,0,Bruno Teste,L2,2050,95.30,confirmar,visita normal
+5,0,Bruno Teste,L1,1133,61.00,confirmar,visita normal
+2,0,Ana Exemplo,L1,1170,83.90,confirmar,visita normal
+2,0,Carla Fictícia,L1,nº 0001170,83.90,confirmar,mesma conta da Ana com outra formatação
+1,0,Ana Exemplo,L2,2101,58.00,confirmar,abaixo do consumo mínimo
+1,0,Ana Exemplo,L2,2102,77.00,confirmar,visita normal
+1,0,Ana Exemplo,L1,1180,90.00,confirmar,segunda visita no mesmo dia
+1,0,Carla Fictícia,L3,3001,99.00,confirmar,unidade fora do programa
+0,9,Carla Fictícia,L1,0950,110.00,confirmar,conta antiga demais para registrar
+0,0,Carla Fictícia,L2,2140,69.90,recusar,equipe não encontrou a conta
+0,0,Diego Modelo,L1,1201,140.00,pendente,aguardando a equipe
+0,0,Diego Modelo,L1,1201,140.00,pendente,clique duplo no envio

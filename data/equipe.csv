@@ -1,0 +1,6 @@
+login,nome,perfil,loja,senha_demo
+atendente.centro,Atendente Centro,atendente,L1,demo-balcao-centro
+gerente.centro,Gerente Centro,gerente,L1,demo-gerencia-centro
+atendente.norte,Atendente Norte,atendente,L2,demo-balcao-norte
+gerente.norte,Gerente Norte,gerente,L2,demo-gerencia-norte
+gestao.rede,Gestão da Rede,franqueadora,,demo-gestao-rede

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Clube Café Exemplo | fidelidade para rede de restaurantes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="logo">CE</div>
+  <div>
+    <h1>Clube Café Exemplo</h1>
+    <div class="sub">Programa de fidelidade da rede, do balcão à gestão</div>
+  </div>
+  <span class="selo-demo">demonstração com dados fictícios</span>
+</header>
+
+<nav class="abas" role="tablist">
+  <button class="aba" role="tab" data-aba="cliente">Cliente</button>
+  <button class="aba" role="tab" data-aba="equipe">Equipe da loja</button>
+  <button class="aba" role="tab" data-aba="blindagem">Blindagem</button>
+</nav>
+
+<p id="carregando" class="carregando-msg">Preparando a demonstração (gerando os hashes das senhas)...</p>
+
+<main id="app" class="conteudo" hidden>
+
+  <!-- ===================================================== CLIENTE -->
+  <section class="tela" id="tela-cliente">
+    <div id="cliente-fora">
+      <h2>Entre como um cliente</h2>
+      <p class="descricao">No sistema real o cliente entra com o celular e uma senha. Aqui a senha de demonstração já vai junto, mas o login passa pela conferência de hash de verdade.</p>
+      <div class="pessoas" id="escolha-cliente"></div>
+    </div>
+
+    <div id="cliente-dentro" hidden>
+      <div class="grade-2">
+        <div class="cartao cartao-carteira">
+          <div class="cabeca-cartao">
+            <div>
+              <div class="rotulo">Carteira de</div>
+              <h2 id="cliente-nome"></h2>
+            </div>
+            <button class="btn btn-discreto" id="btn-sair-cliente">Sair</button>
+          </div>
+          <div class="saldo"><span id="cliente-saldo"></span> carimbos válidos</div>
+          <div class="cartela" id="cartela"></div>
+          <p class="proximo" id="cliente-proximo"></p>
+          <div id="aviso-carteira" class="aviso" hidden></div>
+
+          <div class="caixa-codigo" id="caixa-codigo" hidden>
+            <div class="rotulo">Código de resgate · <span id="codigo-titulo"></span></div>
+            <div class="codigo" id="codigo-numero"></div>
+            <div class="codigo-tempo" id="codigo-tempo"></div>
+          </div>
+
+          <h3>Benefícios</h3>
+          <ul class="lista" id="lista-beneficios"></ul>
+          <p class="nota-rodape">Carimbo vale 180 dias. O resgate usa sempre os carimbos mais antigos.</p>
+        </div>
+
+        <div class="coluna">
+          <form class="cartao" id="form-visita">
+            <h3>Registrar visita</h3>
+            <p class="descricao">Informe a conta paga. A visita entra em análise e vira carimbo quando a equipe da loja confirma.</p>
+            <label>Unidade<select id="visita-loja"></select></label>
+            <div class="campos-2">
+              <label>Número da conta<input id="visita-numero" inputmode="numeric" placeholder="ex.: 1450" required maxlength="20"></label>
+              <label>Valor pago (R$)<input id="visita-valor" inputmode="decimal" value="78,00" required maxlength="10"></label>
+            </div>
+            <label>Data da conta<select id="visita-data"></select></label>
+            <button class="btn btn-primario" type="submit">Enviar para análise</button>
+            <div id="aviso-visita" class="aviso" hidden></div>
+            <p class="dica">Para testar: envie a mesma conta duas vezes, uma conta de R$ 50, ou uma de 5 dias atrás.</p>
+          </form>
+
+          <div class="cartao">
+            <h3>Minhas visitas</h3>
+            <ul class="lista" id="lista-visitas"></ul>
+          </div>
+
+          <div class="cartao">
+            <h3>Meus dados</h3>
+            <p class="descricao">Direitos de acesso e exclusão (LGPD). Mensagens de marketing só com aceite separado.</p>
+            <div class="acoes">
+              <button class="btn" id="btn-exportar">Baixar meus dados</button>
+              <button class="btn btn-perigo" id="btn-excluir">Excluir minha conta</button>
+            </div>
+            <pre class="json" id="saida-dados" hidden></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== EQUIPE -->
+  <section class="tela" id="tela-equipe" hidden>
+    <div id="equipe-fora">
+      <form class="cartao cartao-login" id="form-login-equipe">
+        <h2>Acesso da equipe</h2>
+        <p class="descricao">Cada pessoa tem login e senha próprios. O que ela vê e pode fazer depende do perfil e da unidade.</p>
+        <label>Quem está entrando<select id="equipe-login"></select></label>
+        <label>Senha<input id="equipe-senha" type="password" autocomplete="off"></label>
+        <p class="dica" id="dica-senha"></p>
+        <button class="btn btn-primario" id="btn-entrar-equipe" type="submit">Entrar</button>
+        <div id="aviso-login" class="aviso" hidden></div>
+        <p class="dica">Troque a senha por qualquer outra para ver a mensagem de erro (a mesma para login que existe e que não existe). Na 9ª tentativa errada, o acesso trava por 15 minutos.</p>
+      </form>
+    </div>
+
+    <div id="equipe-dentro" hidden>
+      <div class="faixa-quem">
+        <div id="equipe-quem"></div>
+        <button class="btn btn-discreto" id="btn-sair-equipe">Sair</button>
+      </div>
+
+      <div class="grade-2">
+        <div class="coluna">
+          <div class="cartao">
+            <h3>Visitas a confirmar</h3>
+            <ul class="lista" id="fila"></ul>
+            <div id="aviso-fila" class="aviso" hidden></div>
+          </div>
+
+          <div class="cartao">
+            <h3>Resgatar benefício</h3>
+            <form id="form-resgate">
+              <div class="campos-2">
+                <label>Código do cliente<input id="resgate-codigo" inputmode="numeric" placeholder="000 000" maxlength="7" required></label>
+                <label>Consumo da mesa (R$)<input id="resgate-consumo" inputmode="decimal" value="80,00" required maxlength="10"></label>
+              </div>
+              <label class="check"><input type="checkbox" id="resgate-conferido"> Conferi a conta e o cliente</label>
+              <button class="btn btn-primario" type="submit">Confirmar resgate</button>
+            </form>
+            <p class="trancado" id="resgate-bloqueado" hidden>Resgate é feito no balcão (atendente ou gerente da unidade).</p>
+            <div id="aviso-resgate" class="aviso" hidden></div>
+            <h3 class="sub-h">Resgates</h3>
+            <ul class="lista" id="lista-resgates"></ul>
+          </div>
+        </div>
+
+        <div class="coluna">
+          <div class="cartao">
+            <h3>Indicadores</h3>
+            <div id="painel"></div>
+          </div>
+          <div class="cartao">
+            <h3>Clientes</h3>
+            <p class="descricao">Telefone mascarado e sem data de nascimento. A loja só vê quem passou por ela.</p>
+            <div class="rolagem">
+              <table class="tabela">
+                <thead><tr><th>Nome</th><th>Telefone</th><th class="num">Carimbos</th><th>Marketing</th></tr></thead>
+                <tbody id="tabela-clientes"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="cartao">
+            <h3>Auditoria</h3>
+            <div id="auditoria" class="rolagem"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== BLINDAGEM -->
+  <section class="tela" id="tela-blindagem" hidden>
+    <div class="cabeca-blindagem">
+      <div>
+        <h2>Testar a blindagem</h2>
+        <p class="descricao">Cada caso roda num programa separado, sem mexer na demonstração. Os ataques têm que ser barrados pelo motivo certo. As contraprovas são o uso normal parecido, que tem que continuar funcionando: uma defesa que trava tudo também é defeito.</p>
+      </div>
+      <div class="lado">
+        <button class="btn btn-primario" id="btn-bateria">Rodar todos os casos</button>
+        <div class="placar" id="placar"></div>
+      </div>
+    </div>
+    <div class="grade-2">
+      <div class="cartao">
+        <h3>Ataques (têm que ser barrados)</h3>
+        <ul class="lista" id="casos-ataque"></ul>
+      </div>
+      <div class="coluna">
+        <div class="cartao">
+          <h3>Contraprovas (têm que passar)</h3>
+          <ul class="lista" id="casos-legitimo"></ul>
+        </div>
+        <div class="cartao">
+          <h3>O que fica guardado no lugar da senha</h3>
+          <p class="descricao">Senha da conta "Gerente Centro" depois do PBKDF2-SHA256, com sal próprio. Não dá para voltar à senha a partir disto. Recarregue a página e o registro muda, mesmo com a mesma senha.</p>
+          <code class="hash" id="hash-exemplo"></code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">Reconstrução demonstrativa com dados 100% fictícios. Tudo roda no seu navegador; nada é enviado.</footer>
+
+<script src="dados.js"></script>
+<script src="motor.js"></script>
+<script src="ataques.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
